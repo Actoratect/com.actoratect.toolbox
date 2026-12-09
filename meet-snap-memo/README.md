@@ -19,10 +19,16 @@ Google Meet の画面上に**移動・リサイズ可能なキャプチャ枠**�
 
 ## Chrome へのインストール手順（開発者モード）
 
-1. Chrome で `chrome://extensions/` を開きます。
-2. 右上の **「デベロッパー モード」** をオンにします。
-3. **「パッケージ化されていない拡張機能を読み込む」** をクリックし、このフォルダ（`meet-snap-memo`）を選択します。
-4. `https://meet.google.com/` を開くと、画面上にキャプチャ枠とメモパネルが表示されます。
+### 方法1: Releases から ZIP をダウンロード（おすすめ・Git不要）
+1. **[Releases ページ](https://github.com/Actoratect/com.actoratect.toolbox/releases/latest)** から **`meet-snap-memo.zip`** をダウンロードし、消さないフォルダへ解凍（すべて展開）します。
+2. Chrome で `chrome://extensions/` を開きます。
+3. 右上の **「デベロッパー モード」** をオンにします。
+4. **「パッケージ化されていない拡張機能を読み込む」** をクリックし、解凍した中の **`meet-snap-memo`** フォルダを選択します。
+5. `https://meet.google.com/` を開くと、画面上にキャプチャ枠とメモパネルが表示されます。
+
+### 方法2: リポジトリをクローンして読み込む
+1. `git clone https://github.com/Actoratect/com.actoratect.toolbox.git` で取得します。
+2. `chrome://extensions/` で「デベロッパー モード」をオンにし、「パッケージ化されていない拡張機能を読み込む」からこの `meet-snap-memo` フォルダを選択します。
 
 ## ファイル構成
 

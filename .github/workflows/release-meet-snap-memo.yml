@@ -1,0 +1,57 @@
+name: Release Meet Snap Memo
+
+on:
+  push:
+    tags:
+      - 'meet-snap-memo-v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. meet-snap-memo-v1.0.0)'
+        required: true
+        default: 'meet-snap-memo-v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package meet-snap-memo.zip
+        run: |
+          python3 -c "import shutil; shutil.make_archive('meet-snap-memo', 'zip', root_dir='.', base_dir='meet-snap-memo')"
+          ls -lh meet-snap-memo.zip
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${{ github.ref_name }}"
+          fi
+
+          printf '%s\n' \
+            'Chrome 拡張機能 **Meet Snap Memo** の配布用パッケージです。' \
+            '' \
+            '### インストール手順' \
+            '1. 下の Assets から **`meet-snap-memo.zip`** をダウンロードして解凍（すべて展開）します。' \
+            '   （※あとで削除しないフォルダに置いてください）' \
+            '2. Chrome で `chrome://extensions/` を開きます。' \
+            '3. 右上の **「デベロッパー モード」** をオンにします。' \
+            '4. **「パッケージ化されていない拡張機能を読み込む」** をクリックし、解凍した中にある **`meet-snap-memo`** フォルダを選択します。' \
+            '5. `https://meet.google.com/` を開くと画面に枠とメモパネルが表示されます。' \
+            > release_notes.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" meet-snap-memo.zip --clobber
+          else
+            gh release create "$TAG" meet-snap-memo.zip \
+              --title "Meet Snap Memo (${TAG#meet-snap-memo-})" \
+              --notes-file release_notes.md
+          fi
