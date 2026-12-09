@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meet Snap Memo</title>
+  <style>
+    body {
+      margin: 0;
+      width: 280px;
+      font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .header img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .status-line {
+      color: #cbd5e1;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    button {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #334155;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #475569;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border: none;
+    }
+    button.primary:hover {
+      filter: brightness(1.08);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .hint {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="icon" />
+    <h1>Meet Snap Memo</h1>
+  </div>
+
+  <div class="card">
+    <div id="status" class="status-line">タブを確認中...</div>
+  </div>
+
+  <div class="actions">
+    <button id="btn-shot" class="primary" disabled>📸 今すぐスクショ＆保存</button>
+    <button id="btn-toggle-frame" disabled>枠の表示 / 非表示</button>
+    <button id="btn-toggle-panel" disabled>メモパネルの表示 / 非表示</button>
+    <button id="btn-reset-layout" disabled>枠とパネルの位置をリセット</button>
+  </div>
+
+  <div class="hint">
+    Google Meet (<code>meet.google.com</code>) を開くと画面にキャプチャ枠とメモパネルが表示されます。<br />
+    「📁 メモ保存フォルダを指定」でメモと同じフォルダに時間付き画像が保存されます。
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
